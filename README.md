@@ -25,3 +25,42 @@ flowchart LR
     B -->|Objetivo válido| D[Structured Outputs: JSON Tipado]
     D --> E[Auto-preenchimento do Wizard 5 Etapas]
     E --> F[👤 Human-in-the-Loop: Revisão & Carga]
+```
+
+### Pilares Técnicos Implementados:
+1. **Text-to-Schema com Structured Outputs:** Traduz frases de negócio diretamente para o esquema relacional do sistema (`Pilar Estratégico`, `Rótulo`, `Grandeza`, `Unidade de Medida`, `Polaridade`, `Frequência` e `Faixas de Farol`).
+2. **Guarda-corpo Metodológico (Validação SMART):** Impede alucinações bloqueando objetivos genéricos (ex.: *"Melhorar resultados comerciais"*) antes que sujem a base de indicadores, exigindo métrica mensurável e horizonte temporal.
+3. **Human-in-the-Loop (Governança):** A IA faz o trabalho pesado de configuração técnica, mas abre o *wizard* pré-preenchido para validação humana antes da publicação no Painel de Performance.
+4. **Modo Dual (Zero-Config Demo + API Gemini):** Funciona offline com motor semântico local para demonstração imediata ou conectado via `fetch` à API do Google Gemini (`responseMimeType: "application/json"`).
+
+---
+
+## 📸 Demonstração em Execução
+
+### 1. Fluxo Aprovado: Linguagem Natural ➔ Schema Estruturado
+Ao inserir *"Reduzir a taxa de turnover voluntário da operação industrial para no máximo 2% ao mês"*, o copiloto valida os critérios SMART, infere a polaridade negativa e popula automaticamente as tabelas de configuração:
+
+![Fluxo Aprovado](./docs/Stratify-V1.jpeg)
+
+### 2. Guarda-corpo Anti-Alucinação (Trava SMART)
+Ao tentar cadastrar uma meta vaga (*"Melhorar os resultados da equipe comercial"*), o sistema barra a geração automática e instrui o usuário sobre os parâmetros ausentes:
+
+![Trava SMART](./docs/Stratify-V2.jpeg)
+
+---
+
+## 🚀 Como Executar Localmente
+
+Não requer instalação de dependências ou backend complexo:
+1. Clone este repositório:
+   ```bash
+   git clone https://github.com/engdalevedove/Stratify-AI-Performance-Copilot.git
+
+2. Abra o arquivo `stratify_v2_ia.html` diretamente em qualquer navegador moderno.
+3. *(Opcional)* Cole uma chave de API do Google AI Studio (`AIza...`) no campo indicado para testar a inferência em tempo real com o modelo `gemini-2.5-flash`.
+
+---
+
+## 👩‍💻 Autora
+**Tatiani Cristina Dalevedove** — Engenheira de Produção & Cientista de Dados  
+[LinkedIn](https://www.linkedin.com/in/tatiani-dalevedove/) | [GitHub](https://github.com/engdalevedove)
